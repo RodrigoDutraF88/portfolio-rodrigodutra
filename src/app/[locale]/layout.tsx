@@ -3,21 +3,23 @@ import Script from "next/script";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Special_Gothic, Special_Gothic_Expanded_One } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { TileSprite } from "@/components/tile";
 import { site, siteUrl } from "@/lib/site";
 import "../globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const text = Special_Gothic({
+  variable: "--font-special-gothic",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const display = Special_Gothic_Expanded_One({
+  variable: "--font-special-gothic-expanded",
   subsets: ["latin"],
+  weight: "400",
 });
 
 export async function generateMetadata({
@@ -56,10 +58,8 @@ export async function generateMetadata({
   };
 }
 
-// Applies the saved theme before paint so there is no flash. Light is the
-// default; a saved choice always wins.
+// Runs before paint so the saved theme doesn't flash.
 const themeScript = `
-document.documentElement.classList.add('js');
 try {
   var t = localStorage.getItem('theme');
   if (t !== 'light' && t !== 'dark') {
@@ -75,11 +75,10 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-// Match the browser chrome to the page background in each color scheme.
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0f14" },
+    { media: "(prefers-color-scheme: dark)", color: "#090d26" },
   ],
 };
 
@@ -102,7 +101,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full`}
+      className={`${text.variable} ${display.variable} h-full`}
     >
       <body className="flex min-h-full flex-col antialiased">
         <Script id="theme-init" strategy="beforeInteractive">
@@ -110,7 +109,6 @@ export default async function LocaleLayout({
         </Script>
         <script
           type="application/ld+json"
-          // JSON-LD is trusted, generated from our own data.
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
@@ -127,13 +125,12 @@ export default async function LocaleLayout({
           {t("skipToContent")}
         </a>
         <NextIntlClientProvider messages={messages}>
-          <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col border-x-2 border-[var(--stroke)]">
-            <SiteHeader />
-            <main id="content" tabIndex={-1} className="flex flex-1 flex-col focus:outline-none">
-              {children}
-            </main>
-            <SiteFooter />
-          </div>
+          <TileSprite />
+          <SiteHeader />
+          <main id="content" tabIndex={-1} className="flex flex-1 flex-col focus:outline-none">
+            {children}
+          </main>
+          <SiteFooter />
         </NextIntlClientProvider>
       </body>
     </html>

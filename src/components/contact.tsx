@@ -1,68 +1,48 @@
 import { getTranslations } from "next-intl/server";
 import { externalLinks, resumeHref, site } from "@/lib/site";
-import { Reveal } from "@/components/reveal";
 
-// All contact methods share one card pattern: profiles open in a new tab,
-// email opens the mail client, WhatsApp opens the chat.
 const contactLinks = [
-  ...externalLinks.map((link) => ({ ...link, external: true })),
   { label: "Email", href: `mailto:${site.email}`, external: false },
   { label: "WhatsApp", href: `https://wa.me/${site.whatsapp}`, external: true },
+  ...externalLinks.map((link) => ({ ...link, external: true })),
 ];
 
 export async function Contact() {
   const t = await getTranslations("contact");
 
   return (
-    <section id="contact" className="border-t border-[var(--border)] py-14">
-      <div className="mx-auto max-w-2xl px-4 sm:px-6">
-        <Reveal>
-          <p className="text-muted font-mono text-xs tracking-widest uppercase">
-            <span className="text-accent">{"// "}</span>
-            {t("label")}
-          </p>
-          <h2 className="mt-4 text-2xl font-semibold tracking-tight">{t("title")}</h2>
-          <p className="text-muted mt-3 max-w-md text-sm leading-relaxed">{t("body")}</p>
-        </Reveal>
+    <section id="contact" className="band bg-earth py-20 lg:py-28">
+      <div className="wrap">
+        <h2 className="display max-w-[12ch] text-[clamp(2.75rem,9.5vw,8.5rem)]">{t("title")}</h2>
 
-        <Reveal delay={80}>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href={resumeHref}
-              download
-              className="bg-accent text-accent-foreground brutal brutal-press rounded-lg px-4 py-2 text-sm font-medium"
-            >
-              {t("resume")} ↓
-            </a>
-            <a
-              href={site.linktree}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-surface brutal brutal-press rounded-lg px-4 py-2 text-sm font-medium"
-            >
-              {t("linktree")} ↗
-            </a>
+        <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-2">
+          <div>
+            <p className="max-w-[38ch] text-xl">{t("body")}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={resumeHref} download className="btn btn-primary">
+                {t("resume")} ↓
+              </a>
+              <a href={site.linktree} target="_blank" rel="noopener noreferrer" className="btn">
+                {t("linktree")} ↗
+              </a>
+            </div>
           </div>
-        </Reveal>
 
-        <Reveal delay={160}>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          <ul>
             {contactLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="brutal brutal-press bg-surface flex items-center justify-between rounded-lg px-4 py-3 font-mono text-sm"
+                  className="big-link"
                 >
-                  <span>{link.label}</span>
-                  <span className="text-muted" aria-hidden="true">
-                    ↗
-                  </span>
+                  {link.label}
+                  <span aria-hidden="true">↗</span>
                 </a>
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

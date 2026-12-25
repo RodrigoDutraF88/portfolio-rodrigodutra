@@ -1,12 +1,9 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { getTheme, subscribeTheme, toggleTheme } from "@/lib/theme";
+import { toggleTheme } from "@/lib/theme";
 
-/** Flips between the dark and light themes, reading the live theme from the document. */
 export function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "light" as const);
   const t = useTranslations("palette");
 
   return (
@@ -14,12 +11,22 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={t("toggleTheme")}
-      className="text-muted hover:text-foreground inline-flex items-center gap-2 rounded-md border border-[var(--border)] px-2.5 py-1.5 font-mono text-xs transition-colors hover:border-[var(--accent)]"
+      title={t("toggleTheme")}
+      className="hover:text-accent -mr-2 grid size-11 cursor-pointer place-items-center"
     >
-      <span className="text-accent" aria-hidden="true">
-        {theme === "dark" ? "◗" : "◖"}
-      </span>
-      <span aria-hidden="true">theme: {theme}</span>
+      <svg
+        viewBox="0 0 24 24"
+        width="22"
+        height="22"
+        aria-hidden="true"
+        className="theme-icon"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3A9 9 0 0 1 12 21Z" fill="currentColor" stroke="none" />
+      </svg>
     </button>
   );
 }

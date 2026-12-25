@@ -13,7 +13,7 @@ The things that could slow the build or hurt the result, and what is done about 
 | GitHub API rate limit or failure during the build                                  | Medium     | Low    | Responses are cached and fall back to a static snapshot, so a build never breaks.                                                               |
 | Contact form spam                                                                  | Low        | Medium | No raw public form. Email link and copy to clipboard instead. A serverless form with a honeypot only if it is ever needed.                      |
 | Time pressure alongside coursework                                                 | Medium     | High   | Buffer is built into the stretch items. The most important sections are built first.                                                            |
-| The site reading as a generic template or AI output                                | Medium     | Medium | An enforced style guide, hand picked fonts and color, and a list of banned patterns in the style guide.                                         |
+| The site looking like a generic template                                           | Medium     | Medium | An enforced style guide, hand picked fonts and color, and a list of banned patterns in the style guide.                                         |
 
 ## Review
 

@@ -2,36 +2,38 @@ import { getTranslations } from "next-intl/server";
 import { CommandMenu } from "./command-menu";
 import { LocaleSwitcher } from "./locale-switcher";
 import { ThemeToggle } from "./theme-toggle";
-import { resumeHref, sections } from "@/lib/site";
+import { Monogram } from "./tile";
+import { resumeHref, sections, site } from "@/lib/site";
 
 export async function SiteHeader() {
   const t = await getTranslations("nav");
   const tA11y = await getTranslations("a11y");
 
   return (
-    <header className="bg-background/80 sticky top-0 z-40 border-b border-[var(--border)] backdrop-blur">
-      <div className="mx-auto flex max-w-2xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <a href="#top" className="font-mono text-sm">
-          <span className="text-accent">~</span>/rodrigo
+    <header className="bg-background sticky top-0 z-40">
+      <div className="wrap flex h-16 items-center justify-between gap-4">
+        <a href="#top" className="flex items-center gap-3 font-semibold" aria-label={site.name}>
+          <Monogram className="size-10" />
+          <span className="hidden whitespace-nowrap sm:inline md:max-lg:hidden">{site.name}</span>
         </a>
 
         <nav
           aria-label={tA11y("primaryNav")}
-          className="text-muted hidden items-center gap-5 text-sm sm:flex"
+          className="hidden items-center whitespace-nowrap md:flex"
         >
           {sections.map((id) => (
-            <a key={id} href={`#${id}`} className="hover:text-foreground transition-colors">
+            <a key={id} href={`#${id}`} className="nav-link">
               {t(id)}
             </a>
           ))}
-          <a href={resumeHref} download className="hover:text-foreground transition-colors">
+          <a href={resumeHref} download className="nav-link">
             {t("resume")}
           </a>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <CommandMenu />
+        <div className="flex items-center">
           <LocaleSwitcher />
+          <CommandMenu />
           <ThemeToggle />
         </div>
       </div>

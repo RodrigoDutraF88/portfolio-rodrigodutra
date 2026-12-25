@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 
-// Every localized route, with hreflang alternates pointing at each locale.
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = ["", "/styleguide"];
   const lastModified = new Date();

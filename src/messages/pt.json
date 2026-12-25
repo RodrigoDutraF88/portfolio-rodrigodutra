@@ -2,6 +2,7 @@
   "nav": {
     "about": "Sobre",
     "projects": "Projetos",
+    "skills": "Skills",
     "contact": "Contato",
     "resume": "CV"
   },
@@ -11,19 +12,19 @@
   },
   "hero": {
     "role": "Desenvolvedor Full-Stack e estudante de Engenharia de Software na UnB",
-    "tagline": "Apaixonado por tecnologia, desenvolvimento e aprendizado contínuo.",
     "viewProjects": "Ver projetos",
     "getInTouch": "Entrar em contato"
   },
   "about": {
     "label": "sobre",
     "lead": "Olá! Meu nome é Rodrigo Dutra.",
+    "headings": ["Infra S.A.", "CJR", "UnB", "Node.js e TypeScript", "Algoritmos e idiomas"],
     "paragraphs": [
-      "Sou estudante de Engenharia de Software na Universidade de Brasília (UnB), atualmente no quinto semestre, e faço parte da CJR, Empresa Júnior de Computação da UnB, onde atuo no desenvolvimento de projetos reais para clientes.",
-      "Sou apaixonado por tecnologia e aprendizado contínuo, com foco principal no ecossistema Node.js e TypeScript. Já desenvolvi projetos full-stack do início ao fim, trabalhando com PostgreSQL, Docker e CI/CD com GitHub Actions, além de ter experiência com metodologias ágeis, documentação técnica e trabalho em equipe.",
-      "Na CJR, além de atuar como desenvolvedor, faço parte do Núcleo de Desenvolvimento e Pesquisa, na Coordenadoria de Capacitação Contínua, onde contribuo para a criação de trilhas de capacitação sobre temas como Docker, Deploy e CI/CD.",
-      "Desde cedo, tenho interesse por resolução de problemas e tecnologia. Durante minha formação no Colégio Militar de Brasília, participei de competições de matemática, e hoje continuo desenvolvendo esse lado por meio de hackathons, projetos pessoais e estudos de algoritmos, tendo resolvido mais de 130 questões no LeetCode.",
-      "Também tive a oportunidade de morar na Itália por dois anos durante minha formação escolar, onde cursei Terza Media & Liceo 1 Linguistico Europeo (Indirizzo Giuridico-Economico), experiência que ampliou minha capacidade de adaptação e meu contato com diferentes culturas. Falo português, inglês e italiano."
+      "Sou estagiário de Tecnologia da Informação desde novembro de 2026. Desenvolvo agentes e automações para processos internos e apoio a gestão de projetos de desenvolvimento, iniciativas de segurança da informação e a análise de dados.",
+      "Faço parte da CJR, empresa júnior de computação da UnB, desde abril de 2026. Sou gerente do projeto de ampliação do ZGEEKS Simulados e cuido da equipe, do escopo, dos requisitos e do contato com o cliente. No Núcleo de Desenvolvimento e Pesquisa, ministro trilhas de Docker, CI/CD e documentação de API.",
+      "Curso Engenharia de Software na Universidade de Brasília e estou no quinto semestre. Fiz o ensino médio no Colégio Militar de Brasília, onde participei de competições de matemática.",
+      "É o ecossistema em que mais trabalho. Já desenvolvi projetos full-stack do início ao fim, com PostgreSQL, Docker e CI/CD com GitHub Actions. Também tenho experiência com metodologias ágeis, documentação técnica e trabalho em equipe.",
+      "Estudo algoritmos e estruturas de dados e já resolvi 200 questões no LeetCode. Também participo de hackathons e eventos, como a oficina de deploy no Google Cloud com agentes de IA do DevFest 2026, em Brasília, e mantenho projetos pessoais. Falo português, inglês e italiano."
     ],
     "location": "Brasília, Brasil"
   },
@@ -56,26 +57,38 @@
       "learning": "Estudos"
     },
     "items": {
+      "zgeeks": {
+        "description": "Plataforma de simulados do PAS/UnB para escolas e alunos. Na CJR, sou gerente do projeto de ampliação: compra de simulados por escolas, com catálogo, carrinho e pagamentos via Asaas."
+      },
       "bookshelf": {
-        "description": "Aplicação full stack para gerenciar a biblioteca pessoal e acompanhar hábitos de leitura, com busca via Google Books e recomendações com Gemini."
+        "description": "Aplicação full-stack para acompanhar leituras, feita solo com a T3 Stack. Tem login OAuth, recomendações com Gemini, dados do Google Books e leitura de ISBN pela câmera."
       },
       "algocards": {
         "description": "Flashcards de algoritmos e estruturas de dados com repetição espaçada FSRS-6 para agendar revisões e preparar entrevistas técnicas."
       },
       "stockio": {
-        "description": "Backend de um marketplace com usuários, lojas, produtos e categorias, feito no processo trainee da CJR, com autenticação JWT e recuperação de senha."
+        "description": "Marketplace full-stack feito em equipe no processo trainee da CJR. O repositório é o do backend, com autenticação JWT e recuperação de senha."
       },
       "homelab": {
-        "description": "Ambiente de desenvolvimento self-hosted em Fedora Linux, com serviços em Docker, reverse proxy, monitoramento e backups reproduzíveis."
+        "description": "Ambiente self-hosted em Fedora Linux, com serviços em Docker atrás do Traefik, TLS wildcard e observabilidade com Prometheus e Grafana."
       },
       "piggyme": {
-        "description": "App de gestão financeira com receitas, despesas, metas e dashboards, feito em equipe para a disciplina de Métodos de Desenvolvimento de Software na UnB."
+        "description": "Site gamificado de finanças pessoais, feito em equipe com Scrum, XP e arquitetura MVC. Trabalhei no backend."
       },
       "unitask": {
         "description": "Gerenciador de tarefas full stack com autenticação, calendário e um gráfico de atividade semanal feito na Canvas API, sem bibliotecas externas."
       },
       "budgetpro": {
         "description": "Dashboard de finanças pessoais em JavaScript puro: receitas, despesas, gráfico e conversão BRL/USD em tempo real pela Frankfurter API."
+      },
+      "imageGallery": {
+        "description": "Galeria de fotos serverless na AWS, com tags geradas por IA e busca por tag. Usa Lambda, S3, DynamoDB e Rekognition, com infraestrutura em Terraform e deploy pelo GitHub Actions."
+      },
+      "fgm": {
+        "description": "Sistema de gestão de membros da CJR, feito em equipe com Next.js e NestJS. Trabalhei nos dois lados: contêineres Docker, cadastro, formulários, notificações e painel de metas."
+      },
+      "compiler": {
+        "description": "Compilador de um subconjunto de C para Python 3, feito em equipe com Flex e Bison. Trabalhei no parser, na análise semântica e na geração de código."
       },
       "atividadeDocker": {
         "description": "Atividade da trilha de Docker da CJR: containerização de uma API de recados com PostgreSQL, imagens multi-stage, Compose e publicação no GHCR."
@@ -95,7 +108,7 @@
     }
   },
   "meta": {
-    "title": "Rodrigo Dutra — Desenvolvedor Full-stack",
+    "title": "Rodrigo Dutra | Desenvolvedor Full-stack",
     "description": "Desenvolvedor full stack e estudante de Engenharia de Software na UnB. Construo do banco de dados à interface, com foco em Node.js, TypeScript e sistemas."
   },
   "contact": {

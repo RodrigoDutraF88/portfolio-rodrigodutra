@@ -11,14 +11,13 @@ const names: Record<string, string> = {
   it: "Italiano",
 };
 
-/** Switches locale while staying on the current page. */
 export function LocaleSwitcher() {
   const active = useLocale();
   const pathname = usePathname();
   const t = useTranslations("palette");
 
   return (
-    <nav aria-label={t("language")} className="flex items-center gap-1 font-mono text-xs">
+    <nav aria-label={t("language")} className="flex items-center text-sm">
       {routing.locales.map((locale) => {
         const isActive = locale === active;
         return (
@@ -30,8 +29,10 @@ export function LocaleSwitcher() {
             aria-label={names[locale]}
             aria-current={isActive ? "true" : undefined}
             className={cn(
-              "rounded px-1.5 py-1 uppercase transition-colors",
-              isActive ? "text-accent" : "text-muted hover:text-foreground",
+              "grid size-11 place-items-center uppercase",
+              isActive
+                ? "text-accent font-bold underline decoration-2 underline-offset-4"
+                : "text-muted hover:text-foreground",
             )}
           >
             {locale}

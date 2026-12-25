@@ -1,14 +1,29 @@
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { externalLinks, site } from "@/lib/site";
-import { AsciiField } from "@/components/ascii-field";
-import { LogoMarquee } from "@/components/logo-marquee";
-import { Skills } from "@/components/skills";
+import { layTiles } from "@/lib/tiles";
 import { Contact } from "@/components/contact";
 import { ProjectsGrid } from "@/components/projects-grid";
-import { Reveal } from "@/components/reveal";
+import { Skills } from "@/components/skills";
+import { Tile } from "@/components/tile";
+import { TileWall } from "@/components/tile-wall";
 
-const revealStyle = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as React.CSSProperties;
+// Tile count of the widest .hero-wall in globals.css
+const HERO_TILES = 65;
+const HORIZON_ROW = 20;
+
+const heroTiles = layTiles(
+  "rodrigo",
+  HERO_TILES,
+  { arc: 10, disc: 4, pipe: 2, half: 3 },
+  { blue: 12, paper: 6, sky: 3 },
+);
+
+const horizonMotifs = { arc: 10, disc: 4, half: 3 };
+const horizonTiles = [
+  ...layTiles("sky", HORIZON_ROW, horizonMotifs, { blue: 8, earth: 1 }),
+  ...layTiles("cerrado", HORIZON_ROW, horizonMotifs, { blue: 1, earth: 8 }),
+];
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -18,163 +33,99 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const tAbout = await getTranslations("about");
   const tProjects = await getTranslations("projects");
 
+  const headings = tAbout.raw("headings") as string[];
+  const paragraphs = tAbout.raw("paragraphs") as string[];
+  const [firstName, lastName] = site.name.split(" ");
+
   return (
     <>
-      <section
-        id="top"
-        className="relative flex min-h-[80vh] w-full flex-col justify-center overflow-hidden"
-      >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <AsciiField className="size-full opacity-60" />
-        </div>
-
-        <div className="mx-auto w-full max-w-3xl px-4 py-16 text-center sm:px-6">
-          <div
-            data-reveal="photo"
-            style={revealStyle(0)}
-            className="bg-surface mx-auto mb-8 size-64 overflow-hidden rounded-full border border-[var(--border)] shadow-xl"
-          >
+      <section id="top">
+        <TileWall className="hero-wall">
+          <div className="hero-photo">
             <Image
               src="/rodrigo.png"
-              alt="Rodrigo Dutra"
-              width={310}
-              height={660}
+              alt={site.name}
+              fill
               priority
-              className="size-full object-cover"
+              sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 30vw, 50vw"
+              className="object-cover object-[45%_30%]"
             />
           </div>
 
-          <p data-reveal style={revealStyle(590)} className="text-muted font-mono text-sm">
-            <span className="text-accent">~/rodrigo</span> $ whoami
-          </p>
-
-          <h1
-            data-reveal
-            style={revealStyle(670)}
-            className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl"
-          >
-            Rodrigo Dutra
-            <span className="cursor-blink text-accent ml-1 inline-block">▋</span>
-          </h1>
-
-          <p data-reveal style={revealStyle(1150)} className="mt-3 text-lg">
-            {t("role")}
-          </p>
-
-          {/* <p
-            data-reveal
-            style={revealStyle(1230)}
-            className="text-muted mx-auto mt-3 max-w-3xl text-base"
-          >
-            {t("tagline")}
-          </p> */}
-
-          <div
-            data-reveal
-            style={revealStyle(1510)}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3"
-          >
-            <a
-              href="#projects"
-              className="bg-accent text-accent-foreground brutal brutal-press rounded-lg px-7 py-3.5 text-base font-semibold"
-            >
-              {t("viewProjects")}
-            </a>
-
-            <a
-              href="https://linktr.ee/rodrigodutra_"
-              className="bg-surface brutal brutal-press rounded-lg px-7 py-3.5 text-base font-semibold"
-            >
-              {t("getInTouch")}
-            </a>
+          <div className="hero-plate bg-background">
+            <h1 className="display hero-name">
+              {firstName} <br />
+              {lastName}
+            </h1>
+            <p className="mt-4 max-w-[36ch] text-lg leading-snug text-balance sm:text-xl">
+              {t("role")}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a href="#projects" className="btn btn-primary">
+                {t("viewProjects")}
+              </a>
+              <a href={site.linktree} className="btn">
+                {t("getInTouch")}
+              </a>
+              <ul className="-ml-2 flex flex-wrap">
+                {externalLinks.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="nav-link !px-2"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <div
-            data-reveal
-            style={revealStyle(1890)}
-            className="text-muted mt-8 flex flex-wrap justify-center gap-4 font-mono text-xs"
-          >
-            {externalLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-foreground transition-colors"
+          {heroTiles.map((tile, index) => (
+            <Tile key={index} tile={tile} index={index} />
+          ))}
+        </TileWall>
+      </section>
+
+      <section id="about" className="py-20 lg:py-28">
+        <div className="wrap">
+          <h2 className="display max-w-[16ch] text-4xl sm:text-6xl">{tAbout("lead")}</h2>
+          <p className="text-muted mt-4 text-lg">{tAbout("location")}</p>
+
+          <div className="mt-12 lg:mt-16">
+            {paragraphs.map((paragraph, index) => (
+              <div
+                key={headings[index]}
+                className="border-border grid gap-x-12 gap-y-3 border-t-2 py-8 lg:grid-cols-[1fr_1.4fr]"
               >
-                {link.label} ↗
-              </a>
+                <h3 className="display text-2xl sm:text-4xl">{headings[index]}</h3>
+                <p className="max-w-[66ch] text-[1.0625rem] leading-relaxed">{paragraph}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-[var(--border)] py-8">
-        <Reveal className="mx-auto mb-4 max-w-3xl px-4 sm:px-6">
-          <p className="text-muted font-mono text-xs tracking-widest uppercase">
-            <span className="text-accent">{"// "}</span>
-            stack
-          </p>
-        </Reveal>
-
-        <Reveal delay={120}>
-          <LogoMarquee />
-        </Reveal>
-      </section>
-
-      <section id="about" className="border-t border-[var(--border)] py-14">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <Reveal>
-            <p className="text-muted font-mono text-xs tracking-widest uppercase">
-              <span className="text-accent">{"// "}</span>
-              {tAbout("label")}
-            </p>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <article className="brutal bg-surface mt-5 p-6 sm:p-7">
-              <p className="text-xl font-semibold tracking-tight">{tAbout("lead")}</p>
-
-              {(tAbout.raw("paragraphs") as string[]).map((paragraph, index) => (
-                <p key={index} className="text-muted mt-3 leading-relaxed">
-                  {paragraph}
-                </p>
-              ))}
-
-              <div className="mt-5 flex flex-wrap items-center gap-2 font-mono text-xs">
-                <span
-                  className="pill"
-                  style={{ "--brand": "var(--accent)" } as React.CSSProperties}
-                >
-                  @{site.handle}
-                </span>
-
-                <span className="pill" style={{ "--brand": "#f59e0b" } as React.CSSProperties}>
-                  {tAbout("location")}
-                </span>
-              </div>
-            </article>
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="projects" className="border-t border-[var(--border)] py-14">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <Reveal>
-            <p className="text-muted font-mono text-xs tracking-widest uppercase">
-              <span className="text-accent">{"// "}</span>
-              {tProjects("label")}
-            </p>
-            <br />
-          </Reveal>
-
-          <Reveal delay={80}>
-            <ProjectsGrid />
-          </Reveal>
+      <section id="projects" className="pb-24 lg:pb-32">
+        <div className="wrap">
+          <h2 className="display text-4xl first-letter:uppercase sm:text-6xl">
+            {tProjects("label")}
+          </h2>
+          <p className="text-muted mt-4 mb-8 max-w-[52ch] text-lg">{tProjects("intro")}</p>
+          <ProjectsGrid />
         </div>
       </section>
 
       <Skills />
+
+      <TileWall className="horizon">
+        {horizonTiles.map((tile, index) => (
+          <Tile key={index} tile={tile} index={index} />
+        ))}
+      </TileWall>
 
       <Contact />
     </>

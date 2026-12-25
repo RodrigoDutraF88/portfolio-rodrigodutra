@@ -2,6 +2,7 @@
   "nav": {
     "about": "About",
     "projects": "Projects",
+    "skills": "Skills",
     "contact": "Contact",
     "resume": "CV"
   },
@@ -11,19 +12,19 @@
   },
   "hero": {
     "role": "Full-stack developer and Software Engineering student at UnB",
-    "tagline": "Passionate about technology, development, and continuous learning.",
     "viewProjects": "View projects",
     "getInTouch": "Get in touch"
   },
   "about": {
     "label": "about",
     "lead": "Hi! My name is Rodrigo Dutra.",
+    "headings": ["Infra S.A.", "CJR", "UnB", "Node.js and TypeScript", "Algorithms and languages"],
     "paragraphs": [
-      "I'm a Software Engineering student at the University of Brasília (UnB), currently in my fifth semester, and a member of CJR, UnB's computing junior enterprise, where I work on real projects for clients.",
-      "I'm passionate about technology and continuous learning, focused mainly on the Node.js and TypeScript ecosystem. I've built full-stack projects end to end, working with PostgreSQL, Docker, and CI/CD with GitHub Actions, along with experience in agile methods, technical documentation, and teamwork.",
-      "At CJR, besides working as a developer, I'm part of the Research and Development Center, in the Continuous Training Coordination, where I help create training tracks on topics like Docker, deployment, and CI/CD.",
-      "I've been drawn to problem-solving and technology from an early age. During my studies at the Military School of Brasília, I took part in math competitions, and today I keep developing that side through hackathons, personal projects, and algorithm study, having solved more than 130 problems on LeetCode.",
-      "I also had the chance to live in Italy for two years during my school years, where I studied Terza Media & Liceo 1 Linguistico Europeo (Indirizzo Giuridico-Economico), an experience that broadened my adaptability and my contact with different cultures. I speak Portuguese, English, and Italian."
+      "I've been an IT intern since November 2026. I build agents and automations for internal processes, and support development project management, information security initiatives, and data analysis.",
+      "I've been part of CJR, UnB's computing junior enterprise, since April 2026. I'm the project manager for the ZGEEKS Simulados expansion, looking after the team, scope, requirements, and client contact. In the Research and Development Center, I teach learning tracks on Docker, CI/CD, and API documentation.",
+      "I'm studying Software Engineering at the University of Brasília, currently in my fifth semester. I finished high school at the Military School of Brasília, where I took part in math competitions.",
+      "This is the ecosystem I work in most. I've built full-stack projects end to end, with PostgreSQL, Docker, and CI/CD with GitHub Actions. I also have experience with agile methods, technical documentation, and teamwork.",
+      "I study algorithms and data structures, and have solved 200 problems on LeetCode. I also join hackathons and events, such as the DevFest 2026 workshop in Brasília on deploying to Google Cloud with AI agents, and keep personal projects going. I speak Portuguese, English, and Italian."
     ],
     "location": "Brasília, Brazil"
   },
@@ -56,26 +57,38 @@
       "learning": "Learning"
     },
     "items": {
+      "zgeeks": {
+        "description": "Mock exam platform for UnB's PAS, for schools and students. At CJR, I'm the project manager for its expansion: exam purchases by schools, with a catalog, cart, and payments through Asaas."
+      },
       "bookshelf": {
-        "description": "Full stack app to manage a personal library and track reading habits, with Google Books search and Gemini-powered recommendations."
+        "description": "Full-stack app to keep track of reading, built solo with the T3 Stack. It has OAuth login, Gemini recommendations, Google Books data, and ISBN scanning with the camera."
       },
       "algocards": {
         "description": "Flashcards for algorithms and data structures, using FSRS-6 spaced repetition to schedule reviews and prepare for technical interviews."
       },
       "stockio": {
-        "description": "Marketplace backend covering users, stores, products, and categories, built during the CJR trainee process, with JWT auth and password recovery."
+        "description": "Full-stack marketplace built as a team in the CJR trainee process. The repository is the backend, with JWT auth and password recovery."
       },
       "homelab": {
-        "description": "Self-hosted development environment on Fedora Linux, with services in Docker, a reverse proxy, monitoring, and reproducible backups."
+        "description": "Self-hosted environment on Fedora Linux, with services in Docker behind Traefik, wildcard TLS, and observability with Prometheus and Grafana."
       },
       "piggyme": {
-        "description": "Personal finance app with income, expenses, goals, and dashboards, built as a team for the Software Development Methods course at UnB."
+        "description": "Gamified personal finance site, built as a team with Scrum, XP, and an MVC architecture. I worked on the backend."
       },
       "unitask": {
         "description": "Full stack task manager with auth, a calendar, and a weekly activity chart drawn with the Canvas API, no external libraries."
       },
       "budgetpro": {
         "description": "Personal finance dashboard in vanilla JavaScript: income, expenses, a chart, and live BRL/USD conversion via the Frankfurter API."
+      },
+      "imageGallery": {
+        "description": "Serverless photo gallery on AWS, with AI-generated tags and search by tag. It uses Lambda, S3, DynamoDB, and Rekognition, with infrastructure in Terraform and deploys through GitHub Actions."
+      },
+      "fgm": {
+        "description": "CJR's member management system, built as a team with Next.js and NestJS. I worked on both sides: Docker containers, sign-up, forms, notifications, and the goals dashboard."
+      },
+      "compiler": {
+        "description": "Compiler from a subset of C to Python 3, built as a team with Flex and Bison. I worked on the parser, semantic analysis, and code generation."
       },
       "atividadeDocker": {
         "description": "CJR Docker track exercise: containerizing a message-board API with PostgreSQL, multi-stage images, Compose, and publishing to GHCR."
@@ -95,7 +108,7 @@
     }
   },
   "meta": {
-    "title": "Rodrigo Dutra — Full-stack Developer",
+    "title": "Rodrigo Dutra | Full-stack Developer",
     "description": "Full stack developer and Software Engineering student at UnB. I build from the database to the interface, focused on Node.js, TypeScript, and systems."
   },
   "contact": {
