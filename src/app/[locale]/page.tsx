@@ -41,14 +41,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       <section id="top">
         <TileWall className="hero-wall">
-          <div className="hero-photo">
+          <div className="hero-photo overflow-hidden">
             <Image
-              src="/rodrigo.png"
+              src="/rodrigo-azulejos.jpg"
               alt={site.name}
               fill
               priority
               sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 30vw, 50vw"
-              className="object-cover object-[45%_30%]"
+              className="origin-bottom scale-115 object-cover object-bottom"
             />
           </div>
 
