@@ -93,7 +93,9 @@ export async function Skills() {
   return (
     <section id="skills" className="band bg-cobalt py-20 lg:py-28">
       <div className="wrap">
-        <h2 className="display text-4xl first-letter:uppercase sm:text-6xl">{t("label")}</h2>
+        <h2 className="display text-4xl wrap-anywhere first-letter:uppercase sm:text-6xl">
+          {t("label")}
+        </h2>
 
         <div className="mt-12 grid gap-14 lg:mt-16">
           {groups.map((group) => {

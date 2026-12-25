@@ -36,7 +36,7 @@ export default async function StyleGuide({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
 
   return (
-    <div className="wrap py-16">
+    <div lang="en" className="wrap py-16">
       <h1 className="display text-5xl sm:text-7xl">Style Guide</h1>
       <p className="text-muted mt-4 mb-14 max-w-[52ch] text-lg">
         The tokens and primitives the site is built from. Toggle the theme to check both.
@@ -77,7 +77,7 @@ export default async function StyleGuide({ params }: { params: Promise<{ locale:
 
       <Section label="Type">
         <div className="grid gap-6">
-          <p className="display text-6xl">Special Gothic Expanded</p>
+          <p className="display text-6xl wrap-anywhere">Special Gothic Expanded</p>
           <p className="display text-3xl">Titles, project names, section headings</p>
           <p className="text-lg">Lead paragraph for short intros and standfirsts.</p>
           <p>Body copy, set in Special Gothic. Plain and readable for long form text.</p>

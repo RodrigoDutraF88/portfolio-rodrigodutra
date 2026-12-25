@@ -26,7 +26,8 @@ export function LocaleSwitcher() {
             href={pathname}
             locale={locale}
             hrefLang={locale}
-            aria-label={names[locale]}
+            lang={locale}
+            aria-label={`${locale.toUpperCase()} - ${names[locale]}`}
             aria-current={isActive ? "true" : undefined}
             className={cn(
               "grid size-11 place-items-center uppercase",

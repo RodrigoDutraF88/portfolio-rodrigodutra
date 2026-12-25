@@ -122,6 +122,8 @@
     "trigger": "Apri la palette dei comandi",
     "placeholder": "Cerca o salta a...",
     "empty": "Nessun risultato.",
+    "results": "Risultati",
+    "current": "attuale",
     "navigate": "Naviga",
     "language": "Lingua",
     "theme": "Tema",
@@ -129,6 +131,11 @@
     "home": "Inizio",
     "styleGuide": "Guida di stile",
     "toggleTheme": "Cambia tema"
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "body": "L'indirizzo potrebbe essere cambiato o non esistere più.",
+    "back": "Torna alla home"
   },
   "footer": {
     "backToTop": "Torna su"

@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { Command } from "cmdk";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Command, useCommandState } from "cmdk";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -16,6 +16,7 @@ const localeNames: Record<string, string> = {
 
 export function CommandMenu() {
   const [open, setOpen] = useState(false);
+  const returnFocusTo = useRef<Element | null>(null);
   const t = useTranslations("palette");
   const tNav = useTranslations("nav");
   const router = useRouter();
@@ -26,23 +27,46 @@ export function CommandMenu() {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "k" && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
-        setOpen((value) => !value);
+        if (!open) returnFocusTo.current = document.activeElement;
+        setOpen(!open);
       }
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [open]);
+
+  // The dialog has no Radix trigger, so focus has to be put back by hand.
+  useEffect(() => {
+    if (!open) return;
+    return () => {
+      const target = returnFocusTo.current;
+      if (target instanceof HTMLElement) {
+        setTimeout(() => target.focus({ preventScroll: true }));
+      }
+    };
+  }, [open]);
 
   const runCommand = useCallback((action: () => void) => {
     setOpen(false);
     action();
   }, []);
 
+  const navigate = useCallback(
+    (action: () => void) => {
+      returnFocusTo.current = null;
+      runCommand(action);
+    },
+    [runCommand],
+  );
+
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={(event) => {
+          returnFocusTo.current = event.currentTarget;
+          setOpen(true);
+        }}
         aria-label={t("trigger")}
         title={t("trigger")}
         className="hover:text-accent grid size-11 cursor-pointer place-items-center"
@@ -71,17 +95,16 @@ export function CommandMenu() {
           placeholder={t("placeholder")}
           className="text-foreground placeholder:text-muted w-full border-b border-[var(--border)] bg-transparent px-5 py-4 text-base outline-none"
         />
-        <Command.List className="max-h-80 overflow-y-auto p-2">
-          <Command.Empty className="text-muted px-2 py-6 text-center">{t("empty")}</Command.Empty>
-
+        <EmptyStatus>{t("empty")}</EmptyStatus>
+        <Command.List label={t("results")} className="max-h-[min(20rem,50vh)] overflow-y-auto p-2">
           <Command.Group heading={t("navigate")}>
-            <Item onSelect={() => runCommand(() => router.push("/"))}>{t("home")}</Item>
+            <Item onSelect={() => navigate(() => router.push("/"))}>{t("home")}</Item>
             {sections.map((id) => (
-              <Item key={id} onSelect={() => runCommand(() => router.push(`/#${id}`))}>
+              <Item key={id} onSelect={() => navigate(() => router.push(`/#${id}`))}>
                 {tNav(id)}
               </Item>
             ))}
-            <Item onSelect={() => runCommand(() => router.push("/styleguide"))}>
+            <Item onSelect={() => navigate(() => router.push("/styleguide"))}>
               {t("styleGuide")}
             </Item>
           </Command.Group>
@@ -90,10 +113,15 @@ export function CommandMenu() {
             {routing.locales.map((locale) => (
               <Item
                 key={locale}
-                onSelect={() => runCommand(() => router.replace(pathname, { locale }))}
+                onSelect={() => navigate(() => router.replace(pathname, { locale }))}
               >
                 {localeNames[locale]}
-                {locale === activeLocale ? <span aria-hidden="true">&nbsp;✓</span> : null}
+                {locale === activeLocale ? (
+                  <>
+                    <span aria-hidden="true">&nbsp;✓</span>
+                    <span className="sr-only"> ({t("current")})</span>
+                  </>
+                ) : null}
               </Item>
             ))}
           </Command.Group>
@@ -117,6 +145,16 @@ export function CommandMenu() {
         </Command.List>
       </Command.Dialog>
     </>
+  );
+}
+
+function EmptyStatus({ children }: { children: React.ReactNode }) {
+  const isEmpty = useCommandState((state) => state.search !== "" && state.filtered.count === 0);
+
+  return (
+    <div role="status">
+      {isEmpty ? <p className="text-muted px-4 pt-8 pb-6 text-center">{children}</p> : null}
+    </div>
   );
 }
 

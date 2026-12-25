@@ -59,7 +59,7 @@ function ProjectCard({ project }: { project: Project }) {
       )}
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="text-xl font-semibold">
+        <h3 className="text-xl font-semibold wrap-anywhere">
           <ProjectLink project={project} />
         </h3>
         <CodeLabel project={project} />
@@ -92,7 +92,13 @@ function CodeLabel({ project }: { project: Project }) {
 
   return (
     <p className={cn("shrink-0 text-sm", isPublic ? "text-accent font-semibold" : "text-muted")}>
-      {isPublic ? `${t("viewCode")} ↗` : t("private")}
+      {isPublic ? (
+        <>
+          {t("viewCode")} <span aria-hidden="true">↗</span>
+        </>
+      ) : (
+        t("private")
+      )}
     </p>
   );
 }

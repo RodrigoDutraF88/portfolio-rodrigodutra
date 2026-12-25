@@ -122,6 +122,8 @@
     "trigger": "Open command palette",
     "placeholder": "Search or jump to...",
     "empty": "No results.",
+    "results": "Results",
+    "current": "current",
     "navigate": "Navigate",
     "language": "Language",
     "theme": "Theme",
@@ -129,6 +131,11 @@
     "home": "Home",
     "styleGuide": "Style guide",
     "toggleTheme": "Toggle theme"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The address may have changed or no longer exists.",
+    "back": "Back to home"
   },
   "footer": {
     "backToTop": "Back to top"

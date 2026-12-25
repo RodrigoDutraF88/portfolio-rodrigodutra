@@ -432,7 +432,8 @@
   }
 
   .tile,
-  .btn {
+  .btn,
+  .theme-icon {
     transition: none !important;
     animation: none !important;
   }
@@ -467,4 +468,11 @@
 [cmdk-item][data-selected="true"] {
   background: var(--accent);
   color: var(--accent-foreground);
+}
+
+@media (forced-colors: active) {
+  [cmdk-item][data-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
